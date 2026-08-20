@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <title>Sinhala Real-Time Subtitles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+
+  <!-- Header -->
+  <div class="popup-header">
+    <div>
+      <h1 class="popup-title">
+        <span class="flag">🇱🇰</span> Sinhala Auto Subtitles
+      </h1>
+      <p class="popup-subtitle">Real-Time Video Translation & Subtitles</p>
+    </div>
+    <label class="toggle-switch">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="popup-card">
+    <div class="popup-card-title">
+      <span>Status & Detection</span>
+      <span id="videoStatusBadge" class="status-bar">
+        <span id="statusDot" class="dot-indicator"></span>
+        <span id="videoStatusText">Scanning...</span>
+      </span>
+    </div>
+    <div class="live-preview-box">
+      <div id="livePreviewText" class="live-preview-text">
+        වීඩියෝව Play කරන්න (Captions / Live Speech Active)
+      </div>
+    </div>
+  </div>
+
+  <!-- Translation Settings -->
+  <div class="popup-card">
+    <div class="popup-card-title">Translation Engine & Languages</div>
+    
+    <div class="popup-row">
+      <span class="popup-label">Source Language</span>
+      <select id="sourceLangSelect" class="popup-select" style="width: 140px;">
+        <option value="auto">Auto Detect</option>
+        <option value="en">English (EN)</option>
+        <option value="ja">Japanese (JA)</option>
+        <option value="ko">Korean (KO)</option>
+        <option value="zh">Chinese (ZH)</option>
+        <option value="es">Spanish (ES)</option>
+        <option value="fr">French (FR)</option>
+        <option value="de">German (DE)</option>
+        <option value="hi">Hindi (HI)</option>
+        <option value="ru">Russian (RU)</option>
+      </select>
+    </div>
+
+    <div class="popup-row">
+      <span class="popup-label">Target Language</span>
+      <input type="text" value="Sinhala (සිංහල)" disabled class="popup-input" style="width: 140px; text-align: center; font-weight: 600;">
+    </div>
+
+    <div class="popup-row" style="flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px;">
+      <span class="popup-label">Translation Service</span>
+      <select id="apiEngineSelect" class="popup-select">
+        <option value="gtx">Google Translate (Free GTX - Recommended)</option>
+        <option value="google_cloud">Google Cloud Translation API v2</option>
+        <option value="gemini">Google Gemini AI</option>
+        <option value="deepl">DeepL Translate API</option>
+        <option value="libre">LibreTranslate API</option>
+      </select>
+    </div>
+
+    <div id="apiKeyGroup" class="popup-row" style="flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px; display: none;">
+      <span class="popup-label">API Key</span>
+      <input type="password" id="apiKeyInput" placeholder="Enter API Key" class="popup-input">
+    </div>
+  </div>
+
+  <!-- Styling & Typography Controls -->
+  <div class="popup-card">
+    <div class="popup-card-title">Subtitle Display & Typography</div>
+
+    <div class="range-group">
+      <div class="range-header">
+        <span class="popup-label">Font Size</span>
+        <span id="fontSizeVal">22px</span>
+      </div>
+      <input type="range" id="fontSizeSlider" min="14" max="40" value="22" class="popup-range">
+    </div>
+
+    <div class="range-group" style="margin-top: 10px;">
+      <div class="range-header">
+        <span class="popup-label">Background Opacity</span>
+        <span id="opacityVal">85%</span>
+      </div>
+      <input type="range" id="opacitySlider" min="0" max="100" value="85" class="popup-range">
+    </div>
+
+    <div class="popup-row" style="margin-top: 10px;">
+      <span class="popup-label">Position</span>
+      <select id="positionSelect" class="popup-select" style="width: 120px;">
+        <option value="bottom">Bottom</option>
+        <option value="top">Top</option>
+        <option value="center">Center</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div style="display: flex; gap: 8px; margin-top: 12px;">
+    <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+    <button id="openTestPageBtn" class="btn-secondary" style="white-space: nowrap;">Test Harness ↗</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

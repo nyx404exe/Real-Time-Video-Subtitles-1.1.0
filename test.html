@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sinhala Subtitles Extension - Test Harness</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+    h1 {
+      color: #f0f6fc;
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    p.desc {
+      color: #8b949e;
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      border: 1px solid #30363d;
+    }
+    video {
+      width: 100%;
+      display: block;
+      max-height: 480px;
+    }
+    .controls-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .test-btn {
+      background: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .test-btn:hover {
+      background: #30363d;
+      color: #ffffff;
+      border-color: #8b949e;
+    }
+    .test-btn.primary {
+      background: #2f81f7;
+      color: #ffffff;
+      border-color: #2f81f7;
+    }
+    .test-btn.primary:hover {
+      background: #388bfd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🇱🇰 Sinhala Video Subtitles Test Harness</h1>
+    <p class="desc">Use this test page to verify HTML5 video detection, captions capture, Web Speech recognition fallback, and Sinhala subtitle overlay rendering.</p>
+
+    <!-- Video Player Container -->
+    <div id="videoContainer" class="video-wrapper">
+      <video id="testVideo" controls crossorigin="anonymous">
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+        <track id="enTrack" kind="subtitles" srclang="en" label="English Captions" default>
+      </video>
+    </div>
+
+    <!-- Interactive Test Controls -->
+    <div class="controls-card">
+      <h3 style="margin-top:0; color:#f0f6fc;">Test Controls</h3>
+      <p style="font-size:13px; color:#8b949e;">Click any sample cue to inject artificial subtitles into the video player's text track for real-time Sinhala translation testing:</p>
+      
+      <div class="btn-group">
+        <button class="test-btn primary" onclick="injectCue('Welcome to the Sinhala real-time subtitle translation test.')">
+          Inject Sample 1 (EN)
+        </button>
+        <button class="test-btn primary" onclick="injectCue('HTML5 video players and dynamic subtitles are automatically detected.')">
+          Inject Sample 2 (EN)
+        </button>
+        <button class="test-btn primary" onclick="injectCue('Artificial intelligence translates captions into Sinhala in real time.')">
+          Inject Sample 3 (EN)
+        </button>
+        <button class="test-btn" onclick="togglePlay()">Play / Pause Video</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('testVideo');
+
+    function togglePlay() {
+      if (video.paused) video.play();
+      else video.pause();
+    }
+
+    function injectCue(text) {
+      let track = video.textTracks[0];
+      if (!track) {
+        track = video.addTextTrack('subtitles', 'English', 'en');
+      }
+      track.mode = 'showing';
+      const currentTime = video.currentTime;
+      const VTTCueClass = window.VTTCue || window.TextTrackCue;
+      if (VTTCueClass) {
+        const cue = new VTTCueClass(currentTime, currentTime + 5, text);
+        track.addCue(cue);
+      }
+    }
+  </script>
+</body>
+</html>
